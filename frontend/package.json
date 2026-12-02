@@ -10,9 +10,11 @@
     "react-scripts": "*"
   },
   "scripts": {
-    "dev": "set PORT=3000&& react-scripts start",
+   
     "start": "react-scripts start",
-    "build": "vite build"
+   
+    "dev": "vite",
+  "build": "vite build",
   },
   "browserslist": {
     "production": [
