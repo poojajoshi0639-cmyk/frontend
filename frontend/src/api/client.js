@@ -7,6 +7,7 @@ async function readApiResponse(response) {
   } catch (error) {
     throw new Error(
       response.ok
+      
         ? 'Server returned an invalid response.'
         : `Server error (${response.status}). Start the backend with: cd backend && node server.js`
     );

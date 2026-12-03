@@ -12,9 +12,7 @@
   "scripts": {
    
     "start": "react-scripts start",
-   
-    "dev": "vite",
-  "build": "vite build"
+    "build": "react-scripts build"
   },
   "browserslist": {
     "production": [
@@ -27,5 +25,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
   }
 }
