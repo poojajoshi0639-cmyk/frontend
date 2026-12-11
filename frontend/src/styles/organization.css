@@ -1,0 +1,36 @@
+.organization-page { width: 100%; max-width: 860px; display: grid; align-content: start; gap: 18px; }
+.organization-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 22px; border-bottom: 1px solid #dfe6ef; color: #247b64; }
+.organization-header h2 { margin: 3px 0 0; color: #18385e; font-size: 22px; }
+.organization-form { display: grid; gap: 16px; padding: 20px; border: 1px solid #dce5ef; border-radius: 8px; background: #fff; }
+.organization-form > label { display: grid; gap: 7px; color: #475569; font-size: 13px; font-weight: 600; }
+.organization-form input:not([type="file"]), .organization-form select { min-width: 0; min-height: 40px; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #1e293b; font: inherit; }
+.organization-form fieldset { display: grid; gap: 13px; margin: 0; padding: 15px; border: 1px solid #dce5ef; border-radius: 7px; }
+.organization-form legend { padding: 0 6px; color: #31527e; font-size: 13px; font-weight: 700; }
+.country-timezone-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(180px, .8fr); align-items: end; gap: 12px; }
+.country-timezone-fields label { display: grid; min-width: 0; gap: 6px; color: #475569; font-size: 12px; font-weight: 600; }
+.country-timezone-fields select { width: 100%; }
+.country-local-clock { min-height: 62px; display: grid; align-content: center; gap: 2px; padding: 8px 12px; border-left: 2px solid #8cc9ad; background: #f3faf6; }
+.country-local-clock span, .country-local-clock small { color: #617c70; font-size: 10px; }
+.country-local-clock strong { color: #17644d; font-size: 20px; font-variant-numeric: tabular-nums; }
+.organization-logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.organization-logo-row > img, .organization-logo-empty { width: 76px; height: 58px; display: grid; place-items: center; object-fit: contain; padding: 5px; border: 1px solid #dce5ef; border-radius: 6px; background: #f8fafc; color: #64748b; }
+.organization-logo-upload, .organization-logo-remove { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #31527e; font-size: 12px; font-weight: 600; cursor: pointer; }
+.organization-logo-upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.organization-logo-remove { color: #9a3a42; border-color: #edc1c4; }
+.organization-form > .primary-btn { width: auto; justify-self: start; }
+.organization-message { margin: 0; color: #17644d; font-size: 13px; }
+.location-timezone-form { display: grid; gap: 12px; margin: 18px 0; padding: 16px; border: 1px solid #dce5ef; border-radius: 7px; background: #f8fbfd; }
+.location-timezone-form h4 { margin: 0; color: #31527e; font-size: 13px; }
+.location-timezone-form .secondary-btn { width: fit-content; display: inline-flex; align-items: center; gap: 7px; border: 1px solid #b8d7c6; background: #f1faf5; color: #17644d; }
+.location-create-form > .country-timezone-fields { grid-column: 1 / -1; }
+.brand-box-icon img, .brand-mark img, .auth-brand-mark img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.brand-box-icon img { width: 40px; height: 40px; }
+.brand-mark img { width: 100%; height: 100%; padding: 4px; }
+.auth-brand-mark img { width: 52px; height: 52px; }
+.brand-box h3 { max-width: 175px; overflow-wrap: anywhere; }
+
+@media (max-width: 700px) {
+  .country-timezone-fields { grid-template-columns: minmax(0, 1fr); }
+  .country-local-clock { min-height: 56px; }
+  .organization-form { padding: 15px; }
+}

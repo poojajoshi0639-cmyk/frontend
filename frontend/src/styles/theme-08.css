@@ -1,0 +1,181 @@
+
+.regularization-form input[type="file"] { color: #475569; font-size: 12px; }
+.regularization-selected-file { display: flex; align-items: center; gap: 12px; margin: -7px 0 0; color: #475569; font-size: 12px; }
+.regularization-selected-file button { border: 0; background: transparent; color: #315f87; text-decoration: underline; cursor: pointer; }
+.regularization-form > .primary-btn { width: auto; justify-self: start; }
+.regularization-list { display: grid; gap: 12px; }
+.regularization-request { display: grid; gap: 13px; padding: 16px 18px; border: 1px solid #e0e6ee; border-radius: 8px; background: #fff; }
+.regularization-request-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.regularization-request-heading > div { display: grid; gap: 4px; }
+.regularization-request-heading strong { color: #23364c; font-size: 14px; }
+.regularization-request-heading > div span { color: #718096; font-size: 12px; }
+.regularization-status { padding: 5px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: capitalize; }
+.regularization-status.pending { background: #fff5dc; color: #8a5a00; }
+.regularization-status.accepted { background: #e6f6ed; color: #1f7044; }
+.regularization-status.rejected { background: #fdebec; color: #a43b43; }
+
+.leave-management-page { width: 100%; max-width: 1400px; display: grid; align-content: start; gap: 16px; }
+.leave-management-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-bottom: 1px solid #dfe6ef; color: #247b64; }
+.leave-management-header h2 { margin: 3px 0 0; color: #18385e; font-size: 22px; }
+.leave-management-header > div > span { display: block; margin-top: 6px; color: #718096; font-size: 12px; }
+.leave-dashboard-layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr); align-items: start; gap: 16px; }
+.leave-calendar-panel, .leave-workflow-panel { min-width: 0; }
+.leave-calendar-panel { display: grid; gap: 15px; padding: 18px; border: 1px solid #dce5ef; border-radius: 8px; background: #fff; }
+.leave-calendar-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.leave-calendar-heading h3 { margin: 3px 0 0; color: #18385e; font-size: 18px; }
+.leave-calendar-heading .eyebrow { margin: 0; color: #248567; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.leave-calendar-controls { display: flex; align-items: center; gap: 5px; }
+.leave-calendar-controls button { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #dce5ef; border-radius: 6px; background: #fff; color: #31527e; cursor: pointer; }
+.leave-calendar-controls button:hover { border-color: #78a995; background: #f1faf6; }
+.leave-calendar-controls .leave-calendar-today { width: auto; padding: 0 10px; font-size: 11px; }
+.leave-calendar-weekdays, .leave-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.leave-calendar-weekdays { padding-bottom: 7px; border-bottom: 1px solid #e4ebf2; color: #65758b; text-align: center; font-size: 11px; font-weight: 700; }
+.leave-calendar-grid { overflow: hidden; border-top: 1px solid #e6edf4; border-left: 1px solid #e6edf4; }
+.leave-calendar-day { min-width: 0; min-height: 76px; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 7px; border: 0; border-right: 1px solid #e6edf4; border-bottom: 1px solid #e6edf4; background: #fff; color: #283d58; text-align: left; cursor: pointer; }
+.leave-calendar-day:hover { background: #f5faf8; }
+.leave-calendar-day.outside-month { background: #f8fafc; color: #a1adba; }
+.leave-calendar-day.selected { position: relative; z-index: 1; outline: 2px solid #27856b; outline-offset: -2px; background: #f0faf6; }
+.leave-calendar-day.today .leave-calendar-day-number { display: grid; place-items: center; width: 23px; height: 23px; margin: -3px 0 0 -3px; border-radius: 50%; background: #246eb4; color: #fff; }
+.leave-calendar-day-number { font-size: 11px; font-weight: 600; }
+.leave-calendar-day-events { width: 100%; min-width: 0; display: grid; gap: 3px; }
+.leave-calendar-event { overflow: hidden; max-width: 100%; padding: 3px 5px; border-radius: 4px; background: #fff0e8; color: #a34a32; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; line-height: 1.2; }
+.leave-calendar-day-events small { padding-left: 3px; color: #64748b; font-size: 9px; }
+.leave-calendar-details { display: grid; gap: 9px; padding: 12px; border: 1px solid #e3ebf2; border-radius: 6px; background: #f8fbfd; }
+.leave-calendar-details-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #18385e; font-size: 12px; }
+.leave-calendar-details-heading > span { color: #718096; font-size: 11px; }
+.leave-calendar-event-list { display: grid; gap: 8px; }
+.leave-calendar-event-row { min-width: 0; display: flex; align-items: center; gap: 9px; }
+.leave-calendar-event-row > div { min-width: 0; flex: 1; display: grid; gap: 3px; }
+.leave-calendar-event-row strong { color: #31475f; font-size: 12px; }
+.leave-calendar-event-row > div > span { color: #718096; font-size: 11px; }
+.leave-calendar-holiday-dot { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; background: #e6785a; }
+.leave-calendar-empty { margin: 0; color: #7b8796; font-size: 11px; }
+.leave-holiday-remove { width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center; border: 1px solid #e8d8d4; border-radius: 5px; background: #fff; color: #a34a32; cursor: pointer; }
+.leave-holiday-remove:disabled { opacity: .5; cursor: wait; }
+.leave-holiday-admin { border: 1px solid #dce5ef; border-radius: 6px; background: #fff; }
+.leave-holiday-admin summary { display: flex; align-items: center; gap: 7px; padding: 10px 12px; color: #17644d; font-size: 12px; font-weight: 700; cursor: pointer; list-style: none; }
+.leave-holiday-admin summary::-webkit-details-marker { display: none; }
+.leave-holiday-admin summary:hover { background: #f5faf8; }
+.leave-holiday-admin form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px; border-top: 1px solid #e5ebf1; }
+.leave-holiday-admin label { min-width: 0; display: grid; align-content: start; gap: 5px; color: #4c5c70; font-size: 11px; font-weight: 600; }
+.leave-holiday-admin label:last-of-type { grid-column: 1 / -1; }
+.leave-holiday-admin input { width: 100%; min-width: 0; height: 36px; padding: 7px 9px; border: 1px solid #d8e0ea; border-radius: 5px; color: #23364c; background: #fff; font: inherit; }
+.leave-holiday-admin .primary-btn { justify-self: start; grid-column: 1 / -1; }
+.leave-calendar-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; color: #718096; font-size: 10px; }
+.leave-calendar-legend > span:first-child { display: inline-flex; align-items: center; gap: 6px; color: #4c5c70; }
+.leave-calendar-legend i { width: 9px; height: 9px; border-radius: 50%; background: #e6785a; }
+.leave-workflow-panel { display: grid; align-content: start; gap: 14px; }
+.leave-workflow-heading { display: grid; gap: 4px; padding: 2px 2px 4px; }
+.leave-workflow-heading .eyebrow { margin: 0; color: #248567; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.leave-workflow-heading h3 { margin: 0; color: #18385e; font-size: 18px; }
+.leave-workflow-heading > span { color: #718096; font-size: 12px; }
+.leave-workflow-panel .leave-request-form { max-width: none; }
+.leave-upcoming-holidays { display: grid; gap: 9px; padding-top: 13px; border-top: 1px solid #e4ebf2; }
+.leave-upcoming-heading { display: flex; align-items: center; gap: 7px; color: #31527e; }
+.leave-upcoming-heading svg { color: #248567; }
+.leave-upcoming-heading strong { font-size: 12px; }
+.leave-upcoming-heading > span { margin-left: auto; color: #718096; font-size: 11px; }
+.leave-upcoming-list { display: grid; gap: 5px; }
+.leave-upcoming-list button { min-width: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 8px 9px; border: 1px solid #e5ebf1; border-radius: 5px; background: #fff; text-align: left; cursor: pointer; }
+.leave-upcoming-list button:hover { border-color: #b9d7cb; background: #f7fbf9; }
+.leave-upcoming-list button > span { color: #718096; font-size: 10px; }
+.leave-upcoming-list button > span:last-child { text-align: right; }
+.leave-upcoming-list button > .leave-upcoming-date { color: #a34a32; font-size: 11px; font-weight: 700; }
+.leave-upcoming-list button > strong { overflow: hidden; color: #31475f; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+.leave-request-section { max-width: 960px; }
+.calendar-page { width: 100%; max-width: 1240px; display: grid; align-content: start; gap: 16px; }
+.calendar-page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-bottom: 1px solid #dfe6ef; color: #247b64; }
+.calendar-page-header h2 { margin: 3px 0 0; color: #18385e; font-size: 22px; }
+.calendar-page-header > div > span { display: block; margin-top: 6px; color: #718096; font-size: 12px; }
+.calendar-month-panel, .calendar-table-panel { min-width: 0; padding: 18px; border: 1px solid #dce5ef; border-radius: 8px; background: #fff; }
+.calendar-month-panel { display: grid; gap: 14px; }
+.calendar-month-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.calendar-month-heading h3 { margin: 0; color: #18385e; font-size: 19px; }
+.calendar-month-controls { display: flex; align-items: center; gap: 5px; }
+.calendar-month-controls button { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #dce5ef; border-radius: 6px; background: #fff; color: #31527e; cursor: pointer; }
+.calendar-month-controls button:hover { border-color: #78a995; background: #f1faf6; }
+.calendar-month-controls .calendar-today-button { width: auto; padding: 0 12px; font-size: 11px; }
+.calendar-weekdays, .calendar-month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.calendar-weekdays { padding-bottom: 8px; border-bottom: 1px solid #e4ebf2; color: #65758b; text-align: center; font-size: 11px; font-weight: 700; }
+.calendar-month-grid { overflow: hidden; border-top: 1px solid #e6edf4; border-left: 1px solid #e6edf4; }
+.calendar-day { min-width: 0; min-height: 84px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px; border: 0; border-right: 1px solid #e6edf4; border-bottom: 1px solid #e6edf4; background: #fff; color: #283d58; text-align: left; cursor: pointer; }
+.calendar-day:hover { background: #f5faf8; }
+.calendar-day.outside-month { background: #f8fafc; color: #a1adba; }
+.calendar-day.selected { position: relative; z-index: 1; outline: 2px solid #27856b; outline-offset: -2px; background: #f0faf6; }
+.calendar-day.today .calendar-day-number { display: grid; place-items: center; width: 23px; height: 23px; margin: -3px 0 0 -3px; border-radius: 50%; background: #246eb4; color: #fff; }
+.calendar-day-number { font-size: 11px; font-weight: 600; }
+.calendar-day-events { width: 100%; min-width: 0; display: grid; gap: 3px; }
+.calendar-event { overflow: hidden; max-width: 100%; padding: 3px 5px; border-radius: 4px; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; line-height: 1.2; }
+.calendar-event.weekly-off { background: #edf1f5; color: #536579; }
+.calendar-event.holiday { background: #fff0e8; color: #a34a32; }
+.calendar-event.leave { background: #e6f6ed; color: #1f7044; }
+.calendar-day-events small { padding-left: 3px; color: #64748b; font-size: 9px; }
+.calendar-selected-day { display: grid; gap: 6px; padding: 12px; border: 1px solid #e3ebf2; border-radius: 6px; background: #f8fbfd; }
+.calendar-selected-day strong { color: #18385e; font-size: 12px; }
+.calendar-selected-day > span { color: #536174; font-size: 11px; }
+.calendar-legend { display: flex; flex-wrap: wrap; gap: 14px; color: #4c5c70; font-size: 10px; }
+.calendar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.calendar-legend i { width: 9px; height: 9px; border-radius: 50%; }
+.calendar-legend i.weekly-off { background: #8c9bab; }
+.calendar-legend i.holiday { background: #e6785a; }
+.calendar-legend i.leave { background: #49a77a; }
+.calendar-table-panel { display: grid; gap: 12px; }
+.calendar-table-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.calendar-table-heading .eyebrow { margin: 0 0 4px; color: #248567; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.calendar-table-heading h3 { margin: 0; color: #18385e; font-size: 17px; }
+.calendar-table-heading > span { color: #718096; font-size: 11px; }
+.calendar-table-scroll { overflow-x: auto; }
+.calendar-entry-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+.calendar-entry-table th { padding: 10px 12px; border-bottom: 1px solid #dce5ef; background: #f7fafc; color: #65758b; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.calendar-entry-table td { padding: 11px 12px; border-bottom: 1px solid #edf1f5; color: #536174; font-size: 11px; }
+.calendar-entry-table tbody tr:last-child td { border-bottom: 0; }
+.calendar-entry-table td:first-child { color: #31527e; white-space: nowrap; }
+.calendar-entry-table td strong { color: #31475f; font-size: 11px; }
+.calendar-entry-status { display: inline-flex; padding: 4px 8px; border-radius: 999px; background: #eef2f6; color: #536174; font-size: 10px; font-weight: 700; text-transform: capitalize; white-space: nowrap; }
+.calendar-entry-status.approved, .calendar-entry-status.scheduled { background: #e6f6ed; color: #1f7044; }
+.calendar-entry-status.pending { background: #fff5dc; color: #8a5a00; }
+.calendar-remove-button { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #e8d8d4; border-radius: 5px; background: #fff; color: #a34a32; cursor: pointer; }
+.calendar-remove-button:disabled { opacity: .5; cursor: wait; }
+.calendar-holiday-editor { border: 1px solid #dce5ef; border-radius: 7px; background: #fff; }
+.calendar-holiday-editor summary { display: flex; align-items: center; gap: 7px; padding: 11px 14px; color: #17644d; font-size: 12px; font-weight: 700; cursor: pointer; list-style: none; }
+.calendar-holiday-editor summary::-webkit-details-marker { display: none; }
+.calendar-holiday-editor form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: 10px; padding: 12px; border-top: 1px solid #e5ebf1; }
+.calendar-holiday-editor label { min-width: 0; display: grid; gap: 5px; color: #4c5c70; font-size: 11px; font-weight: 600; }
+.calendar-holiday-editor input { width: 100%; min-width: 0; height: 36px; padding: 7px 9px; border: 1px solid #d8e0ea; border-radius: 5px; color: #23364c; background: #fff; font: inherit; }
+.calendar-holiday-editor .primary-btn { white-space: nowrap; }
+.leave-management-tabs { display: flex; align-items: center; gap: 8px; overflow-x: auto; border-bottom: 1px solid #dce4ee; }
+.leave-management-tabs button { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 11px 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #64748b; font-size: 13px; cursor: pointer; }
+.leave-management-tabs button.active { border-bottom-color: #248567; color: #17644d; font-weight: 700; }
+.leave-unread-count { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; color: #fff; background: #d34b52; font-size: 11px; font-weight: 700; }
+.leave-balance-panel { display: grid; gap: 12px; padding: 16px; border: 1px solid #dce9e4; border-radius: 8px; background: #f7fbf9; }
+.leave-balance-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: #23364c; font-size: 13px; }
+.leave-balance-heading span { color: #718096; font-size: 11px; }
+.leave-balance-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.leave-balance-grid > div { display: grid; gap: 7px; padding: 10px; border-left: 2px solid #248567; background: #fff; }
+.leave-balance-grid span { color: #64748b; font-size: 11px; }
+.leave-balance-grid strong { color: #17644d; font-size: 18px; }
+.leave-balance-grid small { color: #718096; font-size: 11px; font-weight: 500; }
+.leave-request-form { display: grid; gap: 14px; max-width: 720px; padding: 20px; border: 1px solid #e0e6ee; border-radius: 8px; background: #fff; }
+.leave-request-form h3 { margin: 0; color: #23364c; }
+.leave-request-form label { display: grid; gap: 7px; color: #4c5c70; font-size: 13px; font-weight: 600; }
+.leave-request-form input, .leave-request-form select, .leave-request-form textarea, .leave-review-actions textarea { width: 100%; border: 1px solid #d8e0ea; border-radius: 7px; padding: 10px 12px; color: #23364c; background: #fff; font: inherit; }
+.leave-request-form textarea, .leave-review-actions textarea { resize: vertical; }
+.leave-date-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.leave-form-hint { margin: 0; color: #64748b; font-size: 12px; }
+.leave-management-message { margin: 0; padding: 10px 12px; border-left: 3px solid #248567; background: #f1faf6; color: #17644d; font-size: 13px; }
+.leave-request-list { display: grid; gap: 12px; }
+.leave-request-card { display: grid; gap: 10px; padding: 16px 18px; border: 1px solid #e0e6ee; border-radius: 8px; background: #fff; }
+.leave-request-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.leave-request-heading > div { display: grid; gap: 4px; }
+.leave-request-heading strong { color: #23364c; font-size: 14px; }
+.leave-request-heading span { color: #718096; font-size: 12px; }
+.leave-request-status { padding: 5px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: capitalize; }
+.leave-request-status.pending { background: #fff5dc; color: #8a5a00; }
+.leave-request-status.approved { background: #e6f6ed; color: #1f7044; }
+.leave-request-status.rejected { background: #fdebec; color: #a43b43; }
+.leave-request-card > p { margin: 0; color: #4c5c70; font-size: 13px; }
+.leave-request-card > .leave-request-reason { color: #23364c; }
+.leave-review-note { color: #64748b !important; }
+.leave-review-actions { display: grid; gap: 9px; }
+.leave-review-actions > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.leave-approve-btn, .leave-reject-btn, .leave-refresh-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 7px 12px; border: 1px solid transparent; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
