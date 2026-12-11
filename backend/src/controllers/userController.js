@@ -1,19 +1,21 @@
+const { getUsers } = require('../services/userRepository');
 const {
-  getUsers,
   updateOwnProfile,
   addProfileDocument: addProfileDocumentRecord,
   getProfileDocuments: getProfileDocumentsRecord,
-  getProfileDocument: getProfileDocumentRecord,
+  getProfileDocument: getProfileDocumentRecord
+} = require('../services/userProfileService');
+const {
   createEmployee,
   createAdmin,
   updateEmployee: updateEmployeeRecord,
   updateAdmin: updateAdminRecord,
-  getDeletedUsers: getDeletedUsersRecord,
   deleteEmployee,
   restoreUser: restoreUserRecord,
-  deleteAdmin,
-  assignUser: assignUserRecord
-} = require('../services/userService');
+  deleteAdmin
+} = require('../services/userManagementService');
+const { getDeletedUsers: getDeletedUsersRecord } = require('../services/userArchivedAccountsService');
+const { assignUser: assignUserRecord } = require('../services/userAssignmentService');
 
 async function getEmployees(req, res) {
   try {

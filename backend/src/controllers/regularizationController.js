@@ -1,4 +1,4 @@
-const regularizationService = require('../services/regularizationService');
+const regularizationService = require('../services/regularization');
 
 async function submitRegularization(req, res) {
   try {

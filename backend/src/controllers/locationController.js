@@ -1,4 +1,4 @@
-const { getLocations, createLocation, deleteLocation, searchWorldLocations } = require('../services/locationService');
+const { getLocations, createLocation, updateLocationTimeZone, deleteLocation, searchWorldLocations } = require('../services/locationService');
 
 async function listLocations(req, res) {
   try {
@@ -25,6 +25,15 @@ async function removeLocation(req, res) {
   }
 }
 
+async function saveLocationTimeZone(req, res) {
+  try {
+    if (!await updateLocationTimeZone(req.params.id, req.body)) return res.status(404).json({ message: 'Location not found.' });
+    return res.json({ message: 'Location time zone updated successfully.' });
+  } catch (error) {
+    return res.status(400).json({ message: error.message || 'Unable to update location time zone.' });
+  }
+}
+
 async function searchLocations(req, res) {
   try {
     return res.json(await searchWorldLocations(req.query.q));
@@ -33,4 +42,4 @@ async function searchLocations(req, res) {
   }
 }
 
-module.exports = { listLocations, addLocation, removeLocation, searchLocations };
+module.exports = { listLocations, addLocation, saveLocationTimeZone, removeLocation, searchLocations };

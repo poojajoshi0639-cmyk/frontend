@@ -8,6 +8,14 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: '8mb' }));
 
+app.get('/', (req, res) => {
+  res.json({
+    status: 'ok',
+    message: 'Attendance API is running',
+    health: '/api/health'
+  });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', services: ['attendance-api'] });
 });

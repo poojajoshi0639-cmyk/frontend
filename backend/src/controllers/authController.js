@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 const { jwtSecret } = require('../config/database');
-const { getUsers } = require('../services/userService');
+const { getUsers } = require('../services/userRepository');
 
 async function loginUser(req, res) {
   try {

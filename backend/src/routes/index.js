@@ -7,6 +7,7 @@ const shiftRoutes = require('./shiftRoutes');
 const regularizationRoutes = require('./regularizationRoutes');
 const leaveRoutes = require('./leaveRoutes');
 const holidayRoutes = require('./holidayRoutes');
+const organizationRoutes = require('./organizationRoutes');
 
 const router = express.Router();
 router.use(authRoutes);
@@ -17,5 +18,6 @@ router.use(shiftRoutes);
 router.use(regularizationRoutes);
 router.use(leaveRoutes);
 router.use(holidayRoutes);
+router.use(organizationRoutes);
 
 module.exports = router;

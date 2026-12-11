@@ -1,11 +1,5 @@
-const {
-  getAttendanceRecords,
-  getAttendanceHistory,
-  getCurrentSession,
-  createSession,
-  completeSession,
-  getEmployeeReport
-} = require('../services/attendanceService');
+const { getAttendanceRecords, getAttendanceHistory, getEmployeeReport } = require('../services/attendanceReportService');
+const { getCurrentSession, createSession, completeSession } = require('../services/attendanceSessionService');
 
 async function getAttendanceStatus(req, res) {
   try {
