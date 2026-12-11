@@ -1,0 +1,32 @@
+{
+  "name": "attendance-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "jspdf": "^4.2.1",
+    "lucide-react": "*",
+    "react": "*",
+    "react-dom": "*",
+    "react-scripts": "*"
+  },
+  "scripts": {
+   
+    "start": "react-scripts start",
+    "build": "react-scripts build"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}

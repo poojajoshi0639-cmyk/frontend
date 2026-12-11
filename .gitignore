@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Generated output
+build/
+dist/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors and OS files
+.vscode/
+.DS_Store
+Thumbs.db
