@@ -1,6 +1,7 @@
 import { Calendar, Edit3, LogIn, LogOut, UserRound } from 'lucide-react';
 import { formatTime12Hour } from '../../utils/date';
 import ProfileDocuments from '../ProfileDocuments';
+import LoadingState from '../LoadingState';
 
 function AdminProfileSection({
   user,
@@ -14,6 +15,7 @@ function AdminProfileSection({
   handleAdminCheckOut,
   adminAttendanceMessage,
   adminAttendanceHistory,
+  adminAttendanceLoading,
   isProfileEditing,
   setIsProfileEditing,
   profileForm,
@@ -89,7 +91,7 @@ function AdminProfileSection({
           <div><p className="eyebrow">Previous attendance</p><h3>All check-in and check-out sessions</h3></div>
           <span className="record-count">{adminAttendanceHistory.length} sessions</span>
         </div>
-        {adminAttendanceHistory.length > 0 ? (
+        {adminAttendanceLoading ? <LoadingState label="Loading attendance sessions..." /> : adminAttendanceHistory.length > 0 ? (
           <div className="history-table-wrap">
             <table className="table history-table">
               <thead><tr><th>Date</th><th>Arrival</th><th>Attendance</th><th>Check in</th><th>Check out</th><th>Hours</th></tr></thead>

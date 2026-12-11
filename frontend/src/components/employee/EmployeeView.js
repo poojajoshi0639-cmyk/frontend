@@ -5,9 +5,11 @@ import EmployeeOverview from './EmployeeOverview';
 import EmployeeAttendance from './EmployeeAttendance';
 import EmployeeProfile from './EmployeeProfile';
 import EmployeeReport from './EmployeeReport';
+import LoadingState from '../LoadingState';
 
 function EmployeeView({
   user,
+  recordsLoading,
   attendance,
   attendanceHistory,
   locationPresence,
@@ -19,7 +21,8 @@ function EmployeeView({
   handleUpdateProfile,
   handleCheckIn,
   handleCheckOut,
-  handleLogout
+  handleLogout,
+  companyBranding
 }) {
   const safeUser = user || {};
   const safeAttendance = attendance || {};
@@ -45,8 +48,8 @@ function EmployeeView({
     <div className="employee-portal">
       <aside className="employee-sidebar">
         <div className="employee-brand">
-          <div className="brand-mark"><Clock3 size={20} /></div>
-          <div><strong>Attendance system</strong><span>Employee portal</span></div>
+          <div className="brand-mark">{companyBranding?.logoDataUrl ? <img src={companyBranding.logoDataUrl} alt="" /> : <Clock3 size={20} />}</div>
+          <div><strong>{companyBranding?.companyName || 'Attendance system'}</strong><span>Employee portal</span></div>
         </div>
         <nav className="employee-nav" aria-label="Employee navigation">
           <button type="button" className={activePanel === 'overview' ? 'active' : ''} onClick={() => setActivePanel('overview')}><BriefcaseBusiness size={17} /> Overview</button>
@@ -63,7 +66,7 @@ function EmployeeView({
         <header className="employee-topbar">
           <div className="employee-topbar-meta">
             <span><MapPin size={15} /> {safeUser.locationName || 'Location not assigned'}</span>
-            <span><CalendarDays size={15} /> {new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' })}</span>
+            <span><CalendarDays size={15} /> {new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short', timeZone: safeUser.locationTimeZone || undefined })}</span>
             <button type="button" onClick={() => setActivePanel('profile')} className="employee-avatar" aria-label="Open profile">{userInitial}</button>
           </div>
         </header>
@@ -87,6 +90,7 @@ function EmployeeView({
           {activePanel === 'regularization' && regularizationSection}
           {activePanel === 'leave' && leaveSection}
         </main>
+        {recordsLoading && <div className="records-loading-overlay"><LoadingState label="Loading records..." /></div>}
       </div>
       {safeAttendance.activeSessionStartedAt && (
         <aside className="live-work-timer">

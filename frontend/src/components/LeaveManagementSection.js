@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BellRing, Check, ClipboardList, Clock3, X } from 'lucide-react';
 import * as leaveApi from '../api/leaveApi';
+import LoadingState from './LoadingState';
 
 const LEAVE_TYPES = [
   ['paid', 'Paid leave'],
@@ -167,17 +168,17 @@ function LeaveManagementSection({ user, token, leaveNotifications }) {
         )}
         {activeTab === 'mine' && canSubmit && (
           <div className="leave-request-list">
-            {loading ? <p className="empty-state">Loading your leave requests...</p> : myRequests.length ? myRequests.map((request) => renderRequest(request)) : <p className="empty-state">You have not submitted any leave requests.</p>}
+            {loading ? <LoadingState label="Loading your leave requests..." /> : myRequests.length ? myRequests.map((request) => renderRequest(request)) : <p className="empty-state">You have not submitted any leave requests.</p>}
           </div>
         )}
         {activeTab === 'history' && (
           <div className="leave-request-list">
-            {loading ? <p className="empty-state">Loading leave history...</p> : historyRequests.length ? historyRequests.map((request) => renderRequest(request)) : <p className="empty-state">No leave history available.</p>}
+            {loading ? <LoadingState label="Loading leave history..." /> : historyRequests.length ? historyRequests.map((request) => renderRequest(request)) : <p className="empty-state">No leave history available.</p>}
           </div>
         )}
         {activeTab === 'review' && canReview && (
           <div className="leave-request-list">
-            {loading ? <p className="empty-state">Loading review requests...</p> : inbox.length ? inbox.map((request) => renderRequest(request, true)) : <p className="empty-state">No leave requests have been assigned to you.</p>}
+            {loading ? <LoadingState label="Loading review requests..." /> : inbox.length ? inbox.map((request) => renderRequest(request, true)) : <p className="empty-state">No leave requests have been assigned to you.</p>}
           </div>
         )}
         {activeTab !== 'new' && <button type="button" className="leave-refresh-btn" onClick={loadRequests}><Clock3 size={15} /> Refresh requests</button>}

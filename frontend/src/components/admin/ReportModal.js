@@ -1,6 +1,7 @@
 import { Download, FileDown } from 'lucide-react';
 import { downloadEmployeeReportCsv, downloadEmployeeReportPdf } from './reportDownloads';
 import { formatTime12Hour } from '../../utils/date';
+import LoadingState from '../LoadingState';
 
 function ReportModal({ employeeReport, employeeReportError, onClose }) {
   const reportSubject = employeeReport?.employee.role === 'admin' ? 'Admin' : 'Employee';
@@ -69,7 +70,7 @@ function ReportModal({ employeeReport, employeeReportError, onClose }) {
         ) : employeeReportError ? (
           <p className="notice" role="alert">{employeeReportError}</p>
         ) : (
-          <p className="empty-state">Loading report...</p>
+          <LoadingState label="Loading report..." />
         )}
       </div>
     </div>

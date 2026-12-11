@@ -3,6 +3,7 @@ import { CalendarDays, ChevronLeft, ChevronRight, Plus, Trash2 } from 'lucide-re
 import * as holidayApi from '../api/holidayApi';
 import * as leaveApi from '../api/leaveApi';
 import { localDateKey } from '../utils/date';
+import LoadingState from './LoadingState';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const LEAVE_LABELS = { paid: 'Paid leave', unpaid: 'Unpaid leave', birthday: 'Birthday leave', paternity: 'Paternity leave' };
@@ -162,7 +163,7 @@ function CalendarSection({ user, token }) {
           <table className="calendar-entry-table">
             <thead><tr><th>Date</th><th>Name</th><th>Type</th><th>Status</th><th>Details</th>{canManageHolidays && <th aria-label="Actions" />}</tr></thead>
             <tbody>
-              {loading ? <tr><td colSpan={canManageHolidays ? 6 : 5}>Loading calendar entries...</td></tr> : tableRows.length ? tableRows.map((row) => (
+              {loading ? <tr><td colSpan={canManageHolidays ? 6 : 5}><LoadingState label="Loading calendar entries..." compact /></td></tr> : tableRows.length ? tableRows.map((row) => (
                 <tr key={row.id}>
                   <td>{new Date(`${row.date}T00:00:00`).toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' })}</td>
                   <td><strong>{row.name}</strong></td>

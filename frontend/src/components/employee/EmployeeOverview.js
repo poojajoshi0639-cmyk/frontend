@@ -19,7 +19,7 @@ function EmployeeOverview({ user, attendance, attendanceHistory, locationPresenc
           <p>Keep your workday and attendance records in one place.</p>
         </div>
         <div className="employee-date">
-          <MapPin size={16} /> {safeUser.locationName || 'Location not assigned'} <CalendarDays size={17} /> {new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}
+          <MapPin size={16} /> {safeUser.locationName || 'Location not assigned'} <CalendarDays size={17} /> {new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric', timeZone: safeUser.locationTimeZone || undefined })}
         </div>
       </div>
       <section className="employee-overview-grid">
@@ -55,7 +55,7 @@ function EmployeeOverview({ user, attendance, attendanceHistory, locationPresenc
             <span className={`badge ${safeAttendance.status === 'Absent' ? 'absent' : safeAttendance.checkIn ? 'present' : 'absent'}`}>{statusLabel || 'Not checked in'}</span>
           </div>
           <div className="today-time-grid">
-            <div><span>Check in</span><strong>{safeAttendance.checkIn ? formatTime12Hour(safeAttendance.checkIn) : '--:--'}</strong></div>
+            <div><span>Check in</span><strong>{safeAttendance.activeSessionStartedAt ? formatTime12Hour(safeAttendance.activeSessionStartedAt) : safeAttendance.checkIn ? formatTime12Hour(safeAttendance.checkIn) : '--:--'}</strong></div>
             <div><span>Last check out</span><strong>{safeAttendance.checkOut ? formatTime12Hour(safeAttendance.checkOut) : '--'}</strong></div>
             <div><span>Working hours</span><strong>{safeLive.display?.clock || '--:--'}</strong></div>
             <div><span>Shift</span><strong>{safeUser.shiftStartTime && safeUser.shiftEndTime ? `${formatTime12Hour(safeUser.shiftStartTime)} - ${formatTime12Hour(safeUser.shiftEndTime)}` : 'No shift assigned'}</strong></div>

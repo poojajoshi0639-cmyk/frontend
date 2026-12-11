@@ -7,7 +7,8 @@ function AuthView({
   setUsername,
   setPassword,
   error,
-  handleLogin
+  handleLogin,
+  companyBranding
 }) {
   const [showPassword, setShowPassword] = useState(false);
 
@@ -17,8 +18,8 @@ function AuthView({
       <div className="auth-orbit auth-orbit-bottom" />
       <section className="auth-single-screen">
         <div className="auth-brand">
-          <span className="auth-brand-mark"><CalendarDays size={34} strokeWidth={2.5} /></span>
-          <h1>Attendance <span>System</span></h1>
+          <span className="auth-brand-mark">{companyBranding?.logoDataUrl ? <img src={companyBranding.logoDataUrl} alt="" /> : <CalendarDays size={34} strokeWidth={2.5} />}</span>
+          <h1>{companyBranding?.companyName || <>Attendance <span>System</span></>}</h1>
         </div>
         <section className="auth-panel auth-login-screen">
           <div className="auth-panel-accent" />

@@ -1,330 +1,61 @@
-import { useEffect, useState } from 'react';
-import { ArrowLeft, Bell, Calendar } from 'lucide-react';
-import * as attendanceApi from '../../api/attendanceApi';
-import { searchLocations } from '../../api/locationApi';
-import { useLiveWorkingTime } from '../../utils/workingHours';
-import { localDateKey } from '../../utils/date';
+import useAdminViewModel from './useAdminViewModel';
 import AdminSidebar from './AdminSidebar';
 import AdminProfileSection from './AdminProfileSection';
 import LocationsSection from './LocationsSection';
 import UserManagementSection from './UserManagementSection';
 import ReportsSection from './ReportsSection';
 import EmployeeDirectorySection from './EmployeeDirectorySection';
-import OverviewSection from './OverviewSection';
-import ReportModal from './ReportModal';
+import AdminOverviewPanel from './AdminOverviewPanel';
 import ShiftSettingsSection from './ShiftSettingsSection';
+import { AdminViewHeader, AdminViewOverlays } from './AdminViewChrome';
 
-const CITY_SUGGESTIONS = [
-  'Raipur', 'Bhilai', 'Durg', 'Bilaspur', 'Delhi', 'New Delhi', 'Gurugram', 'Noida',
-  'Mumbai', 'Pune', 'Bengaluru', 'Hyderabad', 'Chennai', 'Kolkata', 'Ahmedabad',
-  'Jaipur', 'Lucknow', 'Indore', 'Bhopal', 'Nagpur', 'Chandigarh', 'Kochi', 'Surat'
-];
-
-function AdminView({
-  user,
-  regularizationNotifications,
-  selectedDate,
-  setSelectedDate,
-  attendanceRole,
-  setAttendanceRole,
-  adminLogs,
-  employees,
-  organizationEmployees,
-  organizationUsers,
-  shifts,
-  onCreateShift,
-  onDeleteShift,
-  onAssignUser,
-  locations,
-  selectedLocationId,
-  setSelectedLocationId,
-  employeeReport,
-  employeeReportError,
-  fetchEmployeeReport,
-  reportStartDate,
-  setReportStartDate,
-  reportEndDate,
-  setReportEndDate,
-  handleAddEmployee,
-  handleDeleteEmployee,
-  handleUpdateEmployee,
-  handleAddAdmin,
-  handleUpdateAdmin,
-  handleUpdateProfile,
-  handleAddLocation,
-  handleDeleteLocation,
-  handleDeleteAdmin,
-  refreshAdminLogs,
-  regularizationSection,
-  leaveSection,
-  calendarSection,
-  leaveNotifications,
-  handleLogout,
-  token
-}) {
-  const [form, setForm] = useState({ name: '', position: '', username: '', password: '', age: '', employeeCode: '', locationId: '', role: 'employee', leaveEntitlements: { paid: 12, unpaid: 0, birthday: 1, paternity: 15 } });
-  const [message, setMessage] = useState('');
-  const [profileForm, setProfileForm] = useState({ name: user.name || '', position: user.position || '', username: user.username || '', age: user.age || '', password: '' });
-  const [profileMessage, setProfileMessage] = useState('');
-  const sectionKey = `attendance-admin-section-${user.id}`;
-  const sections = user.role === 'superadmin'
-    ? ['overview', 'profile', 'locations', 'shifts', 'users', 'reports', 'employees', 'regularization', 'calendar', 'leave']
-    : ['overview', 'profile', 'locations', 'shifts', 'users', 'reports', 'employees', 'regularization', 'calendar', 'leave'];
-  const [activeSection, setActiveSection] = useState(() => {
-    const savedSection = window.sessionStorage.getItem(sectionKey);
-    return sections.includes(savedSection) ? savedSection : 'overview';
-  });
-  const [sectionHistory, setSectionHistory] = useState([]);
-  const [reportEmployeeId, setReportEmployeeId] = useState('');
-  const [reportEmployeeSearch, setReportEmployeeSearch] = useState('');
-  const [reportTargetRole, setReportTargetRole] = useState('employee');
-  const [isReportOpen, setIsReportOpen] = useState(false);
-  const [managementAction, setManagementAction] = useState('add-employee');
-  const [attendanceFilter, setAttendanceFilter] = useState('all');
-  const [directoryRole, setDirectoryRole] = useState('employee');
-  const [editingEmployee, setEditingEmployee] = useState(null);
-  const [editingAdmin, setEditingAdmin] = useState(null);
-  const [editForm, setEditForm] = useState(null);
-  const [adminAttendance, setAdminAttendance] = useState({ checkIn: null, checkOut: null, workingHours: null });
-  const [adminAttendanceHistory, setAdminAttendanceHistory] = useState([]);
-  const [adminAttendanceMessage, setAdminAttendanceMessage] = useState('');
-  const [isProfileEditing, setIsProfileEditing] = useState(false);
-  const [deleteSearch, setDeleteSearch] = useState('');
-  const [locationName, setLocationName] = useState('');
-  const [locationSearch, setLocationSearch] = useState('');
-  const [employeeLocationSearch, setEmployeeLocationSearch] = useState('');
-  const [showOrganizationEmployees, setShowOrganizationEmployees] = useState(false);
-  const [worldLocationSuggestions, setWorldLocationSuggestions] = useState([]);
-  const live = useLiveWorkingTime(adminAttendance);
-
-  useEffect(() => window.sessionStorage.setItem(sectionKey, activeSection), [activeSection, sectionKey]);
-
-  const navigateSection = (section) => {
-    if (section === activeSection) return;
-    if (section !== 'overview' && attendanceRole === 'admin') setAttendanceRole('employee');
-    setSectionHistory((history) => [...history, activeSection]);
-    setActiveSection(section);
-  };
-
-  const goBack = () => {
-    const previousSection = sectionHistory[sectionHistory.length - 1] || 'overview';
-    setSectionHistory((history) => history.slice(0, -1));
-    setActiveSection(previousSection);
-  };
-
-  const availableLocationSuggestions = Array.from(new Set([
-    ...locations.map((location) => location.name),
-    ...CITY_SUGGESTIONS,
-    ...worldLocationSuggestions.map((location) => location.name)
-  ])).filter((location) => location.toLowerCase().includes(locationName.toLowerCase()));
-
-  useEffect(() => {
-    if (user.role !== 'superadmin' || locationName.trim().length < 2) {
-      setWorldLocationSuggestions([]);
-      return undefined;
-    }
-    const timer = window.setTimeout(async () => {
-      try {
-        setWorldLocationSuggestions(await searchLocations(token, locationName));
-      } catch (error) {
-        setWorldLocationSuggestions([]);
-      }
-    }, 350);
-    return () => window.clearTimeout(timer);
-  }, [locationName, token, user.role]);
-
-  const loadAdminAttendance = async () => {
-    try {
-      setAdminAttendance(await attendanceApi.getAttendanceStatus(token, user.id, selectedDate));
-      setAdminAttendanceHistory(await attendanceApi.getAttendanceHistory(token, user.id));
-    } catch (error) {
-      setAdminAttendance({ checkIn: null, checkOut: null, workingHours: null });
-      setAdminAttendanceHistory([]);
-    }
-  };
-
-  useEffect(() => {
-    loadAdminAttendance();
-    const timer = window.setInterval(loadAdminAttendance, 60_000);
-    return () => window.clearInterval(timer);
-  }, [user.id, token, selectedDate]);
-
-  const handleAdminCheckIn = async () => {
-    try {
-      const data = await attendanceApi.checkIn(token);
-      setAdminAttendance(data.data);
-      setAdminAttendanceHistory(await attendanceApi.getAttendanceHistory(token, user.id));
-      setAdminAttendanceMessage('Check-in recorded successfully.');
-    } catch (error) {
-      setAdminAttendanceMessage(error.message || 'Check-in failed.');
-    }
-  };
-
-  const handleAdminCheckOut = async () => {
-    try {
-      const data = await attendanceApi.checkOut(token);
-      setAdminAttendance(data.data);
-      setAdminAttendanceHistory(await attendanceApi.getAttendanceHistory(token, user.id));
-      setAdminAttendanceMessage('Check-out recorded successfully.');
-    } catch (error) {
-      setAdminAttendanceMessage(error.message || 'Check-out failed.');
-    }
-  };
-
-  const submitEmployee = async (e) => {
-    e.preventDefault();
-    setMessage('');
-    try {
-      if (managementAction === 'add-location') {
-        await handleAddLocation(locationName);
-        setLocationName('');
-      } else if (managementAction === 'add-admin') {
-        await handleAddAdmin(form);
-      } else {
-        await handleAddEmployee(form);
-      }
-      setForm({ name: '', position: '', username: '', password: '', age: '', employeeCode: '', locationId: '', role: 'employee', leaveEntitlements: { paid: 12, unpaid: 0, birthday: 1, paternity: 15 } });
-      setMessage(managementAction === 'add-location' ? 'Location added successfully.' : managementAction === 'add-admin' ? 'Admin added successfully.' : 'Employee added successfully.');
-    } catch (err) {
-      setMessage(err.message || 'Unable to add employee.');
-    }
-  };
-
-  const removeEmployee = async (employeeId) => {
-    try {
-      await handleDeleteEmployee(employeeId);
-      setMessage('Employee removed successfully.');
-    } catch (err) {
-      setMessage(err.message || 'Unable to remove employee.');
-    }
-  };
-
-  const removeAdmin = async (adminId) => {
-    try {
-      await handleDeleteAdmin(adminId);
-      setMessage('Admin removed successfully.');
-    } catch (err) {
-      setMessage(err.message || 'Unable to remove admin.');
-    }
-  };
-
-  const saveOwnProfile = async (event) => {
-    event.preventDefault();
-    setProfileMessage('');
-    try {
-      await handleUpdateProfile(profileForm);
-      setProfileForm((current) => ({ ...current, password: '' }));
-      setProfileMessage('Profile updated successfully.');
-      setIsProfileEditing(false);
-    } catch (error) {
-      setProfileMessage(error.message || 'Unable to update profile.');
-    }
-  };
-
-  const reportCount = adminLogs.filter((log) => log.arrivalStatus === 'Late').length;
-  const checkedInEmployees = Array.from(new Map(adminLogs.filter((log) => log.attendanceStatus === 'Present').map((log) => [log.userId || log.name, log])).values());
-  const activeCount = checkedInEmployees.length;
-  const absentCount = adminLogs.filter((log) => log.attendanceStatus === 'Absent').length;
-  const locationEmployeeDirectory = employees.filter((employee) => employee.role === 'employee' && (!selectedLocationId || String(employee.locationId) === String(selectedLocationId)));
-  const locationLogs = adminLogs;
-  const presentLocationEmployees = locationLogs.filter((log) => log.attendanceStatus === 'Present');
-  const locationsById = new Map(locations.map((location) => [String(location.id), location]));
-  const locationAttendanceGroups = Array.from(presentLocationEmployees.reduce((groups, employee) => {
-    const locationKey = employee.locationId != null
-      ? String(employee.locationId)
-      : `name:${employee.locationName || 'unassigned'}`;
-    if (!groups.has(locationKey)) {
-      groups.set(locationKey, {
-        location: locationsById.get(locationKey) || {
-          id: locationKey,
-          name: employee.locationName || 'Unassigned location'
-        },
-        presentEmployees: []
-      });
-    }
-    groups.get(locationKey).presentEmployees.push(employee);
-    return groups;
-  }, new Map()).values());
-  const presentEmployeeIds = new Set(presentLocationEmployees.map((employee) => String(employee.userId)));
-  const absentLocationEmployees = locationEmployeeDirectory.filter((employee) => !presentEmployeeIds.has(String(employee.id)));
-  const visibleLogs = attendanceFilter === 'all'
-    ? adminLogs
-    : attendanceFilter === 'Present'
-      ? adminLogs.filter((log) => log.attendanceStatus === 'Present')
-      : attendanceFilter === 'Late'
-        ? adminLogs.filter((log) => log.arrivalStatus === 'Late')
-        : adminLogs.filter((log) => log.attendanceStatus === 'Absent');
-  const directoryEmployees = employees.filter((employee) => {
-    if (employee.role !== directoryRole) return false;
-    if (directoryRole !== 'employee' || !employeeLocationSearch.trim()) return true;
-    return String(employee.locationName || '').toLowerCase().includes(employeeLocationSearch.trim().toLowerCase());
-  });
-  const locationAdmins = employees.filter((employee) => employee.role === 'admin' && (!selectedLocationId || String(employee.locationId) === String(selectedLocationId)));
-  const managementEmployees = employees.filter((employee) => {
-    const selectedRole = managementAction === 'delete-admin' ? 'admin' : 'employee';
-    const searchValue = deleteSearch.toLowerCase();
-    return employee.role === selectedRole && [employee.name, employee.username, employee.position].some((value) => String(value || '').toLowerCase().includes(searchValue));
-  });
-  const todayDate = localDateKey();
-  const isTodaySelected = selectedDate === todayDate;
-  const adminStatusLabel = adminAttendance.activeSessionStartedAt ? 'Currently working' : adminAttendance.sessionCount ? 'Shift completed' : 'Not checked in';
-
-  const startEditingEmployee = (employee) => {
-    setEditingEmployee(employee);
-    setEditForm({ name: employee.name || '', position: employee.position || '', username: employee.username || '', password: '', age: employee.age || '', employeeCode: employee.employeeCode || '', leaveEntitlements: employee.leaveEntitlements || { paid: 12, unpaid: 0, birthday: 1, paternity: 15 } });
-  };
-
-  const startEditingAdmin = (admin) => {
-    setEditingAdmin(admin);
-    setEditForm({ name: admin.name || '', position: admin.position || '', username: admin.username || '', password: '', age: admin.age || '', locationId: admin.locationId || '' });
-  };
-
-  const saveEmployee = async (event) => {
-    event.preventDefault();
-    try {
-      await handleUpdateEmployee(editingEmployee.id, editForm);
-      setMessage('Employee profile updated successfully.');
-      setEditingEmployee(null);
-      setEditForm(null);
-    } catch (err) {
-      setMessage(err.message || 'Unable to update employee.');
-    }
-  };
-
-  const saveAdmin = async (event) => {
-    event.preventDefault();
-    try {
-      await handleUpdateAdmin(editingAdmin.id, editForm);
-      setMessage('Admin profile updated successfully.');
-      setEditingAdmin(null);
-      setEditForm(null);
-    } catch (err) {
-      setMessage(err.message || 'Unable to update admin.');
-    }
-  };
+function AdminView(props) {
+  const viewModel = { ...props, ...useAdminViewModel(props) };
+  const {
+    user, recordsLoading, regularizationNotifications, selectedDate, setSelectedDate,
+    attendanceRole, setAttendanceRole, adminLogs, employees, organizationEmployees,
+    organizationUsers, shifts, onCreateShift, onDeleteShift, onAssignUser, locations,
+    selectedLocationId, setSelectedLocationId, employeeReport, employeeReportError,
+    reportLoading, fetchEmployeeReport, reportStartDate, setReportStartDate,
+    reportEndDate, setReportEndDate, handleAddEmployee, handleDeleteEmployee,
+    handleUpdateEmployee, handleAddAdmin, handleUpdateAdmin, handleUpdateProfile,
+    handleAddLocation, handleDeleteLocation, handleDeleteAdmin, regularizationSection,
+    leaveSection, calendarSection, leaveNotifications, handleLogout, token
+  } = viewModel;
+  const {
+    form, setForm, message, setMessage, profileForm, setProfileForm, profileMessage,
+    setProfileMessage, activeSection, sectionHistory, navigateSection, goBack,
+    reportEmployeeId, setReportEmployeeId, reportEmployeeSearch, setReportEmployeeSearch,
+    reportTargetRole, setReportTargetRole, isReportOpen, setIsReportOpen,
+    managementAction, setManagementAction, attendanceFilter, setAttendanceFilter,
+    directoryRole, setDirectoryRole, editingEmployee, setEditingEmployee,
+    editingAdmin, setEditingAdmin, editForm, setEditForm, adminAttendance,
+    adminAttendanceHistory, adminAttendanceLoading, adminAttendanceMessage,
+    isProfileEditing, setIsProfileEditing, deleteSearch, setDeleteSearch,
+    locationName, setLocationName, locationSearch, setLocationSearch,
+    employeeLocationSearch, setEmployeeLocationSearch, showOrganizationEmployees,
+    setShowOrganizationEmployees, live, availableLocationSuggestions, adminStatusLabel,
+    isTodaySelected, reportCount, checkedInEmployees, activeCount, absentCount,
+    locationEmployeeDirectory, locationLogs, presentLocationEmployees,
+    absentLocationEmployees, locationAttendanceGroups, visibleLogs, directoryEmployees,
+    locationAdmins, managementEmployees, handleAdminCheckIn, handleAdminCheckOut,
+    submitEmployee, removeEmployee, removeAdmin, saveOwnProfile, startEditingEmployee,
+    startEditingAdmin, saveEmployee, saveAdmin
+  } = viewModel;
 
   return (
     <div className="dashboard-shell">
-      <AdminSidebar user={user} regularizationNotifications={regularizationNotifications} leaveNotifications={leaveNotifications} activeSection={activeSection} setActiveSection={navigateSection} handleLogout={handleLogout} />
+      <AdminSidebar user={user} regularizationNotifications={regularizationNotifications} leaveNotifications={leaveNotifications} activeSection={activeSection} setActiveSection={navigateSection} handleLogout={handleLogout} companyBranding={viewModel.companyBranding} />
       <main className="dashboard-main">
-        <header className="topbar">
-          <div><h1>Admin Control Desk</h1></div>
-          <div className="topbar-actions">
-            {(activeSection !== 'overview' || sectionHistory.length > 0) && (
-              <button type="button" className="admin-back-button" onClick={goBack} aria-label="Go back" title="Back">
-                <ArrowLeft size={18} />
-              </button>
-            )}
-            <div className="date-picker">
-              <Calendar size={16} />
-              <input type="date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)} />
-            </div>
-            <button type="button" className="notification-btn" aria-label="Open regularization notifications" onClick={() => navigateSection('regularization')}>
-              <Bell size={18} />
-              {(regularizationNotifications.requesterUnread + regularizationNotifications.reviewPending) > 0 && <span className="notification-indicator" />}
-            </button>
-          </div>
-        </header>
+        <AdminViewHeader
+          activeSection={activeSection}
+          sectionHistory={sectionHistory}
+          goBack={goBack}
+          navigateSection={navigateSection}
+          regularizationNotifications={regularizationNotifications}
+          selectedDate={selectedDate}
+          setSelectedDate={setSelectedDate}
+        />
 
         {activeSection === 'profile' && (
           <AdminProfileSection
@@ -339,6 +70,7 @@ function AdminView({
             handleAdminCheckOut={handleAdminCheckOut}
             adminAttendanceMessage={adminAttendanceMessage}
             adminAttendanceHistory={adminAttendanceHistory}
+            adminAttendanceLoading={adminAttendanceLoading}
             isProfileEditing={isProfileEditing}
             setIsProfileEditing={setIsProfileEditing}
             profileForm={profileForm}
@@ -371,6 +103,13 @@ function AdminView({
             absentLocationEmployees={absentLocationEmployees}
             locationEmployeeDirectory={locationEmployeeDirectory}
             locationLogs={locationLogs}
+            token={token}
+            organizationSettings={viewModel.organizationSettings}
+            organizationSettingsLoading={viewModel.organizationSettingsLoading}
+            organizationSettingsError={viewModel.organizationSettingsError}
+            organizationTimeZones={viewModel.organizationTimeZones}
+            organizationCountries={viewModel.organizationCountries}
+            refreshLocations={viewModel.fetchLocations}
           />
         )}
         {activeSection === 'shifts' && (
@@ -417,6 +156,7 @@ function AdminView({
             reportEndDate={reportEndDate}
             setReportEndDate={setReportEndDate}
             fetchEmployeeReport={(employeeId, reportToken, startDate, endDate) => fetchEmployeeReport(employeeId, reportToken, startDate, endDate, reportTargetRole)}
+            reportLoading={reportLoading}
             token={token}
             setIsReportOpen={setIsReportOpen}
           />
@@ -445,29 +185,15 @@ function AdminView({
             locations={locations}
           />
         )}
-        {activeSection === 'overview' && (
-          <OverviewSection
-            user={user}
-            selectedDate={selectedDate}
-            setSelectedDate={setSelectedDate}
-            attendanceRole={attendanceRole}
-            setAttendanceRole={setAttendanceRole}
-            showOrganizationEmployees={showOrganizationEmployees}
-            setShowOrganizationEmployees={setShowOrganizationEmployees}
-            organizationEmployees={organizationEmployees}
-            attendanceFilter={attendanceFilter}
-            setAttendanceFilter={setAttendanceFilter}
-            adminLogs={adminLogs}
-            activeCount={activeCount}
-            absentCount={absentCount}
-            reportCount={reportCount}
-            checkedInEmployees={checkedInEmployees}
-            locationAttendanceGroups={locationAttendanceGroups}
-            visibleLogs={visibleLogs}
-          />
-        )}
+        <AdminOverviewPanel activeSection={activeSection} model={viewModel} />
 
-        {isReportOpen && <ReportModal employeeReport={employeeReport} employeeReportError={employeeReportError} onClose={() => setIsReportOpen(false)} />}
+        <AdminViewOverlays
+          isReportOpen={isReportOpen}
+          setIsReportOpen={setIsReportOpen}
+          employeeReport={employeeReport}
+          employeeReportError={employeeReportError}
+          recordsLoading={recordsLoading}
+        />
       </main>
     </div>
   );

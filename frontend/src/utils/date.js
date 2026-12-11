@@ -1,12 +1,21 @@
-export function localDateKey(date = new Date()) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+export function localDateKey(date = new Date(), timeZone) {
+  const parts = timeZone
+    ? new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(date)
+      .reduce((values, part) => ({ ...values, [part.type]: part.value }), {})
+    : { year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() };
+  const { year, month, day } = parts;
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
 export function formatTime12Hour(value) {
   if (!value) return '--';
+  if (/^\d{4}-\d{2}-\d{2}T/.test(String(value))) {
+    const timestamp = new Date(value);
+    if (!Number.isNaN(timestamp.getTime())) {
+      return timestamp.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    }
+  }
   const match = String(value).trim().match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)?$/i);
   if (!match) return String(value);
 

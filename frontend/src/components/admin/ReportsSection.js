@@ -14,6 +14,7 @@ function ReportsSection({
   reportEndDate,
   setReportEndDate,
   fetchEmployeeReport,
+  reportLoading,
   token,
   setIsReportOpen
 }) {
@@ -56,13 +57,13 @@ function ReportsSection({
           <button
             type="button"
             className="primary-btn"
-            disabled={!reportEmployeeId || !reportStartDate || !reportEndDate}
+            disabled={reportLoading || !reportEmployeeId || !reportStartDate || !reportEndDate}
             onClick={async () => {
               await fetchEmployeeReport(reportEmployeeId, token, reportStartDate, reportEndDate);
               setIsReportOpen(true);
             }}
           >
-            <FileText size={16} /> Check Report
+            <FileText size={16} /> {reportLoading ? 'Loading report...' : 'Check Report'}
           </button>
         </div>
       </div>

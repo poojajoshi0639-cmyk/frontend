@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ChevronRight, MapPin, Plus, Search, Shield, Trash2, UserPlus, UserRound } from 'lucide-react';
+import { ChevronRight, MapPin, Search, Shield, Trash2, UserPlus, UserRound } from 'lucide-react';
 import { formatTime12Hour } from '../../utils/date';
-
-const emptyLocation = { name: '', buildingNumber: '', city: '', district: '', state: '', pinCode: '' };
+import LocationAttendanceTable from './LocationAttendanceTable';
+import LocationTimeZoneSettings from './LocationTimeZoneSettings';
+import LocationCreateForm from './LocationCreateForm';
 
 function LocationsSection({
   locations,
@@ -25,9 +26,13 @@ function LocationsSection({
   presentLocationEmployees,
   absentLocationEmployees,
   locationEmployeeDirectory,
-  locationLogs
+  locationLogs,
+  token,
+  organizationSettings,
+  organizationTimeZones,
+  organizationCountries,
+  refreshLocations
 }) {
-  const [locationForm, setLocationForm] = useState(emptyLocation);
   const [locationDeleteTarget, setLocationDeleteTarget] = useState(null);
   const [deleteTargetLocationId, setDeleteTargetLocationId] = useState('');
   const [isDeletingLocation, setIsDeletingLocation] = useState(false);
@@ -102,38 +107,16 @@ function LocationsSection({
             </form>
           </div>
         )}
-        <form className="location-create-form" onSubmit={async (event) => {
-          event.preventDefault();
-          try {
-            await handleAddLocation(locationForm);
-            setLocationName('');
-            setLocationForm(emptyLocation);
-            setMessage('Location added successfully.');
-          } catch (err) {
-            setMessage(err.message || 'Unable to add location.');
-          }
-        }}>
-          <div className="location-autocomplete">
-            <input type="search" placeholder="Search city or area, e.g. Raipur" value={locationName} onChange={(e) => setLocationName(e.target.value)} />
-            {locationName && availableLocationSuggestions.length > 0 && (
-              <div className="location-suggestions">
-                {availableLocationSuggestions.slice(0, 8).map((location) => (
-                  <button type="button" key={location} onClick={() => {
-                    setLocationForm((current) => ({ ...current, city: location.split(',')[0].trim() }));
-                    setLocationName('');
-                  }}><MapPin size={14} />{location}</button>
-                ))}
-              </div>
-            )}
-          </div>
-          <input type="text" placeholder="Location name" value={locationForm.name} onChange={(event) => setLocationForm({ ...locationForm, name: event.target.value })} required />
-          <input type="text" placeholder="Building number" value={locationForm.buildingNumber} onChange={(event) => setLocationForm({ ...locationForm, buildingNumber: event.target.value })} required />
-          <input type="text" placeholder="City name" value={locationForm.city} onChange={(event) => setLocationForm({ ...locationForm, city: event.target.value })} required />
-          <input type="text" placeholder="District" value={locationForm.district} onChange={(event) => setLocationForm({ ...locationForm, district: event.target.value })} required />
-          <input type="text" placeholder="State" value={locationForm.state} onChange={(event) => setLocationForm({ ...locationForm, state: event.target.value })} required />
-          <input type="text" inputMode="numeric" pattern="[0-9]{6}" maxLength="6" placeholder="6-digit pin code" value={locationForm.pinCode} onChange={(event) => setLocationForm({ ...locationForm, pinCode: event.target.value.replace(/\D/g, '').slice(0, 6) })} required />
-          <button type="submit" className="primary-btn"><Plus size={16} /> Add location</button>
-        </form>
+        <LocationCreateForm
+          handleAddLocation={handleAddLocation}
+          locationName={locationName}
+          setLocationName={setLocationName}
+          availableLocationSuggestions={availableLocationSuggestions}
+          organizationSettings={organizationSettings}
+          organizationTimeZones={organizationTimeZones}
+          organizationCountries={organizationCountries}
+          setMessage={setMessage}
+        />
         {selectedLocationId && (
           <form className="location-admin-form" onSubmit={async (event) => {
             event.preventDefault();
@@ -176,29 +159,19 @@ function LocationsSection({
             <div><strong>{absentLocationEmployees.length}</strong><span>Absent</span></div>
             <div><strong>{locationEmployeeDirectory.length}</strong><span>Total employees</span></div>
           </div>
+          <LocationTimeZoneSettings
+            location={locations.find((location) => String(location.id) === String(selectedLocationId)) || { id: selectedLocationId }}
+            defaults={organizationSettings}
+            timeZones={organizationTimeZones}
+            countries={organizationCountries}
+            token={token}
+            onSaved={refreshLocations}
+          />
           <div className="location-attendance-people">
             <div><strong>Present employees</strong>{presentLocationEmployees.length > 0 ? presentLocationEmployees.map((employee) => <span key={employee.userId || employee.name}><UserRound size={14} /> {employee.name} <small>{formatTime12Hour(employee.checkIn)}</small></span>) : <small>No one has checked in.</small>}</div>
             <div><strong>Absent employees</strong>{absentLocationEmployees.length > 0 ? absentLocationEmployees.map((employee) => <span key={employee.userId || employee.name}><UserRound size={14} /> {employee.name}</span>) : <small>No absent employees.</small>}</div>
           </div>
-          <div className="location-attendance-table-wrap">
-            <table className="table">
-              <thead><tr><th>Employee</th><th>Arrival</th><th>Attendance today</th><th>Check-in</th><th>Check-out</th><th>Working hours</th></tr></thead>
-              <tbody>
-                {locationLogs.length > 0
-                  ? locationLogs.map((log, index) => (
-                    <tr key={log.id || `${log.userId}-${index}`}>
-                      <td>{log.name}</td>
-                      <td>{log.arrivalStatus || '--'}</td>
-                      <td>{log.attendanceStatus || log.status || 'Absent'}</td>
-                      <td>{formatTime12Hour(log.checkIn)}</td>
-                      <td>{formatTime12Hour(log.checkOut)}</td>
-                      <td>{log.workingHours || '-'}</td>
-                    </tr>
-                  ))
-                  : <tr><td colSpan="6" className="row-empty">No employees found for this location.</td></tr>}
-              </tbody>
-            </table>
-          </div>
+          <LocationAttendanceTable logs={locationLogs} />
         </section>
       )}
     </section>

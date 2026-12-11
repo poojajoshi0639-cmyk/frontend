@@ -1,0 +1,181 @@
+
+
+.panel-header h3 {
+  margin: 0;
+  color: #182138;
+  font-size: 1.25rem;
+}
+
+.panel-header h3 + * { color: #8e38e9; }
+.panel-subtitle { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+.directory-toggle { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid #e7def6; border-radius: 10px; background: #faf7ff; }
+.directory-toggle button { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 7px; padding: 8px 11px; color: #68738c; background: transparent; font-size: 12px; font-weight: 700; cursor: pointer; }
+.directory-toggle button.active { color: #fff; background: #7838d6; box-shadow: 0 4px 10px rgba(120, 56, 214, .18); }
+.side-panel { min-height: 260px; }
+.management-promo { padding-top: 27px; }
+.promo-icon { width: 47px; height: 47px; display: grid; place-items: center; margin-bottom: 24px; color: #8c35e9; border-radius: 13px; background: #f2e5ff; }
+.promo-btn { width: 100%; height: 49px; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 23px; border: 1px solid #e6cfff; border-radius: 13px; color: #8d35e8; background: #fcf7ff; font-weight: 700; cursor: pointer; }
+
+.employee-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.employee-form input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.employee-form select,
+.date-range input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.leave-allocation-panel { margin-top: 18px; }
+.leave-allocation-panel h2 { margin: 0; font-size: 18px; }
+.leave-allocation-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.leave-allocation-grid > div { display: grid; gap: 8px; padding: 14px; border-left: 2px solid #25a87a; background: #f5faf8; }
+.leave-allocation-grid span { color: var(--muted); font-size: 12px; }
+.leave-allocation-grid strong { font-size: 22px; }
+
+.report-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  padding: 28px;
+  background: rgba(35, 22, 77, 0.62);
+}
+
+.report-modal-content {
+  width: min(1180px, 100%);
+  min-height: calc(100vh - 56px);
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 42px);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.3);
+}
+
+.report-modal-content h2 {
+  margin: 0;
+}
+
+.report-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.report-actions .secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.report-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.report-summary-grid p {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fbf8ff;
+}
+
+.report-summary-grid strong,
+.report-summary-grid span {
+  display: block;
+}
+
+.report-summary-grid strong {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.report-summary-grid span {
+  margin-top: 6px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.notice {
+  margin-top: 12px;
+  color: var(--primary-dark);
+  font-size: 13px;
+}
+
+.icon-btn {
+  border: none;
+  background: #e0f2fe;
+  color: #0369a1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.remove-btn {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.report-box {
+  background: #fcf9ff;
+  border: 1px solid #eadcff;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.report-table-wrap { overflow-x: auto; }
+.report-table-wrap .table { min-width: 980px; }
+.report-session-detail { display: grid; grid-template-columns: 24px minmax(130px, auto); gap: 2px 7px; padding: 4px 0; white-space: nowrap; }
+.report-session-detail small { grid-column: 2; color: var(--muted); font-size: 11px; }
+
+.report-box h4 {
+  margin-top: 0;
+}
+
+.report-box ul {
+  margin: 12px 0 0 18px;
+  padding: 0;
+  color: var(--muted);
+}
+
+.regularization-page { width: 100%; max-width: 1120px; display: grid; align-content: start; gap: 16px; }
+.regularization-page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-bottom: 1px solid #dfe6ef; color: #375a86; }
+.regularization-page-header h2 { margin: 3px 0 0; color: #18385e; font-size: 22px; }
+.regularization-tabs { display: flex; align-items: center; gap: 8px; overflow-x: auto; border-bottom: 1px solid #dce4ee; }
+.regularization-tabs button { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 11px 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #64748b; font-size: 13px; cursor: pointer; }
+.regularization-tabs button.active { border-bottom-color: #2b6cb0; color: #1b4f82; font-weight: 700; }
+.regularization-unread-count { min-width: 19px; height: 19px; display: inline-grid; place-items: center; border-radius: 50%; background: #dceeff; color: #205b8b; font-size: 11px; font-weight: 700; }
+.regularization-message { margin: 0; padding: 11px 13px; border: 1px solid #c8deef; border-radius: 7px; background: #f2f8fc; color: #275779; font-size: 13px; }
+.regularization-form { display: grid; gap: 15px; max-width: 780px; padding: 22px; border: 1px solid #e0e6ee; border-radius: 8px; background: #fff; }
+.regularization-form > label, .regularization-time-fields label { display: grid; gap: 7px; color: #475569; font-size: 13px; }
+.regularization-form input:not([type="file"]), .regularization-form select, .regularization-form textarea, .regularization-review-actions textarea { width: 100%; min-width: 0; padding: 10px 11px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #1e293b; font: inherit; }
+.regularization-form input:focus, .regularization-form select:focus, .regularization-form textarea:focus, .regularization-review-actions textarea:focus { outline: 2px solid rgba(43, 108, 176, .18); border-color: #5285b4; }
+.regularization-time-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.regularization-clock-field > span { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.regularization-clock-field select { min-width: 0; padding: 9px 6px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #1e293b; font: inherit; }
+.regularization-time-fields output { min-height: 40px; display: flex; align-items: center; padding: 9px 11px; border: 1px solid #dce4ee; border-radius: 6px; background: #f6f9fc; color: #334155; font-weight: 600; }
+.regularization-optional { color: #7b8796; font-size: 11px; font-weight: 400; }

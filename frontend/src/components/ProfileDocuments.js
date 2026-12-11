@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ExternalLink, FileText, Upload } from 'lucide-react';
 import * as employeeApi from '../api/employeeApi';
+import LoadingState from './LoadingState';
 
 function readFile(file) {
   return new Promise((resolve, reject) => {
@@ -15,13 +16,17 @@ function ProfileDocuments({ profileId, token, canUpload = false, title = 'Docume
   const [documents, setDocuments] = useState([]);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const loadDocuments = async () => {
+    setLoading(true);
     try {
       setDocuments(await employeeApi.getProfileDocuments(token, profileId));
       setMessage('');
     } catch (error) {
       setMessage(error.message || 'Unable to load documents.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -80,7 +85,7 @@ function ProfileDocuments({ profileId, token, canUpload = false, title = 'Docume
           </label>
         )}
       </div>
-      {documents.length ? (
+      {loading ? <LoadingState label="Loading documents..." /> : documents.length ? (
         <div className="profile-document-list">
           {documents.map((document) => (
             <div className="profile-document-row" key={document.id}>
