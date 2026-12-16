@@ -1,4 +1,4 @@
-const configuredApiUrl = (process.env.REACT_APP_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
+const configuredApiUrl = (process.env.REACT_APP_API_URL || 'https://backendhrms-black.vercel.app/').replace(/\/+$/, '');
 const API_BASE_URL = configuredApiUrl.endsWith('/api')
   ? configuredApiUrl
   : `${configuredApiUrl}/api`;
